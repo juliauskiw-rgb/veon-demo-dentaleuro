@@ -1,0 +1,55 @@
+/* Hallmark · shape: field-hero + scale-led sections · genre: modern-minimal · theme: custom · job: book · idea: "Дентал Євро показує вибір до візиту — головна як точна шкала цін від BAUER'S до Straumann" · vibe: "точно, відкрито, спокійно, фірмовий синій" · surface: absolute
+ * paper: #FFFFFF + field #0F2A5C · accent: #34CDCA · display: Fixel Display · body: Fixel Text · hero: синє поле з H1, блоком дзвінка і шкалою 9 систем імплантів · nav: біла закріплена шапка з якорями і кнопкою дзвінка · footer: білий компактний · imagery: client photos · signature: шкала дев'яти систем імплантів з реальними цінами
+ * axes: white/Fixel Display/#34CDCA · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery, client photos are phone shots — used cropped at moderate size, typography and the price scale carry the hero */
+/* Hallmark · waive 7b · concept.md §5 Look: «Світле тло #FFFFFF» and white text on the #0F2A5C field (contrast table §8) · approved palette, Hallmark does not change approved tokens */
+/* Hallmark · waive 39b · button.scale__mark 83px = name + price + country stacked inside a scale label, not a CTA · signature component from concept §5, hit target ≥ 44px */
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts). */
+@font-face { font-family: "Fixel Display"; src: url("/fonts/FixelDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Display"; src: url("/fonts/FixelDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  /* colour roles */
+  --color-field: #0F2A5C;        /* brand field */
+  --color-accent: #34CDCA;       /* signal, only on the field */
+  --color-accent-ink: #0A6F78;   /* accent for text/links on light */
+  --color-bg: #FFFFFF;
+  --color-surface: #EEF3F8;
+  --color-text: #13203A;
+  --color-muted: #4A5872;
+  --color-on-field: #FFFFFF;
+  --color-on-field-muted: #A9BCDD;
+  --color-rule: #D5DEEA;
+  --color-rule-field: #34507F;
+  --color-field-deep: #0B2049;
+
+  --font-display: "Fixel Display", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+
+  /* type scale 14 · 16 · 20 · 28 · 44 · 76 (1440) → 14 · 16 · 18 · 24 · 30 · 38 (390) */
+  --fs-1: .875rem;
+  --fs-2: 1rem;
+  --fs-3: clamp(1.125rem, 1.079rem + .19vw, 1.25rem);
+  --fs-4: clamp(1.5rem, 1.407rem + .381vw, 1.75rem);
+  --fs-5: clamp(1.875rem, 1.55rem + 1.333vw, 2.75rem);
+  --fs-6: clamp(2.375rem, 1.493rem + 3.619vw, 4.75rem);
+
+  /* spacing rhythm 4/8 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section-loose: clamp(64px, 40px + 6vw, 128px);
+  --section-dense: clamp(48px, 40px + 2vw, 64px);
+
+  --radius: 4px;
+  --btn-h: 52px;
+  --header-h: 72px;
+  --gutter: 24px;
+  --space: clamp(20px, 12px + 1.6vw, 32px); /* page side padding */
+  --container: 1280px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+}
+@media (max-width: 899px) { :root { --header-h: 64px; } }

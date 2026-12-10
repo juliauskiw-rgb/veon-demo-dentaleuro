@@ -1,0 +1,62 @@
+---
+import { promoDate } from "../data/clinic";
+const steps = [
+  { t: "Консультація", d: `Огляд і кілька варіантів лікування — від бюджетних до преміальних. Безкоштовно до ${promoDate} (замість 400 грн).` },
+  { t: "Діагностика", d: "Панорамний знімок, КТ і цифрове 3D-сканування — у власній діагностичній базі клініки." },
+  { t: "План і точна вартість", d: "Лікар складає план лікування, у якому розписана повна вартість, — ще до початку лікування." },
+];
+---
+<section id="visit" class="section section--loose visit" aria-labelledby="visit-title">
+  <div class="container visit__grid">
+    <figure class="visit__photo">
+      <img
+        src="/img/visit-microscope-960.webp"
+        srcset="/img/visit-microscope-640.webp 640w, /img/visit-microscope-960.webp 960w, /img/visit-microscope-1400.webp 1400w"
+        sizes="(max-width: 899px) calc(100vw - 40px), 700px"
+        width="960" height="720" loading="lazy" decoding="async"
+        alt="Лікарка клініки працює з дентальним мікроскопом Carl Zeiss" />
+      <figcaption class="visit__zoom">
+        <span class="visit__zoom-num num">до 25×</span>
+        <span>збільшення дентального мікроскопа Carl Zeiss, з яким у клініці лікують канали</span>
+      </figcaption>
+    </figure>
+
+    <div class="visit__steps">
+      <h2 id="visit-title">Перший візит</h2>
+      <p class="muted visit__intro">Три кроки, після яких ви знаєте, що робити і скільки це коштуватиме.</p>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="step__mark num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: start; }
+  .visit__photo { grid-column: 1 / span 7; margin: 0; }
+  .visit__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--color-surface); }
+  .visit__zoom { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: center; margin-top: var(--s-5); color: var(--color-muted); max-width: 60ch; }
+  .visit__zoom-num { font-size: var(--fs-6); line-height: 1; color: var(--color-field); font-weight: 700; letter-spacing: -.02em; }
+  .visit__steps { grid-column: 9 / span 4; }
+  .visit__intro { margin-top: var(--s-4); }
+  .steps { position: relative; margin-top: var(--s-7); display: grid; gap: var(--s-7); padding-left: var(--s-8); }
+  .steps::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 1.5px; background: var(--color-text); }
+  .step { position: relative; }
+  .step__mark { position: absolute; left: calc(-1 * var(--s-8)); top: 0; display: grid; place-items: center; width: 32px; height: 32px; background: var(--color-bg); border: 1.5px solid var(--color-field); border-radius: 50%; font-size: var(--fs-1); color: var(--color-field); }
+  .step h3 { font-size: var(--fs-4); line-height: 1.15; }
+  .step p { margin-top: var(--s-2); color: var(--color-muted); }
+
+  @media (max-width: 1099px) { .visit__photo { grid-column: 1 / span 6; } .visit__steps { grid-column: 7 / span 6; } }
+  @media (max-width: 899px) {
+    .visit__photo, .visit__steps { grid-column: 1 / -1; }
+    .visit__steps { order: -1; }
+    .visit__zoom { grid-template-columns: 1fr; gap: var(--s-2); }
+    .steps { gap: var(--s-6); }
+  }
+</style>

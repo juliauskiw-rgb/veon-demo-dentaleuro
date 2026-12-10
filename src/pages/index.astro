@@ -1,0 +1,57 @@
+---
+// Дентал Євро — new homepage (design/concept.md, ux/demo-home.md). Sections in concept order:
+// hero, directions, implants, prices, doctors, visit, trust, faq, contacts.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Implants from "../components/Implants.astro";
+import Prices from "../components/Prices.astro";
+import Doctors from "../components/Doctors.astro";
+import Visit from "../components/Visit.astro";
+import Trust from "../components/Trust.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { faq } from "../data/clinic";
+
+const title = "Стоматологія у Львові — імплантація з 9 систем | Дентал Євро";
+const description = "Імплантація під ключ від 32 000 грн, ортопедія, ортодонтія, лікування під мікроскопом. Львів, Замарстинівська, 150. Пн–Сб 9:00–21:00, (097) 838 08 00.";
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    name: "Дентал Євро",
+    legalName: "ТОВ «Стоматологічний центр «Дентал Євро»",
+    telephone: ["+380978380800", "+380638380800"],
+    email: "dentaleuro.lviv@gmail.com",
+    address: { "@type": "PostalAddress", streetAddress: "вул. Замарстинівська, 150", addressLocality: "Львів", postalCode: "79051", addressCountry: "UA" },
+    geo: { "@type": "GeoCoordinates", latitude: 49.8662493, longitude: 24.0221984 },
+    openingHours: "Mo-Sa 09:00-21:00",
+    priceRange: "300–37 500 грн",
+    currenciesAccepted: "UAH",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Implants />
+  <Prices />
+  <Doctors />
+  <Visit />
+  <Trust />
+  <Faq />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

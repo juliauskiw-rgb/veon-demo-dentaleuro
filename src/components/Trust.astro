@@ -1,0 +1,59 @@
+---
+// Guarantee & documents. Warranty term is NOT stated (R-106 — client decision); ratings figures are not shown (R-113).
+import Icon from "./Icon.astro";
+import { legal, contacts } from "../data/clinic";
+---
+<section id="trust" class="section section--surface trust" aria-labelledby="trust-title">
+  <div class="container trust__grid">
+    <div class="trust__main">
+      <h2 id="trust-title">Гарантія і документи</h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Ліцензія МОЗ {legal.license}</dt>
+          <dd>{legal.name}, ЄДРПОУ {legal.edrpou}.</dd>
+        </div>
+        <div class="fact">
+          <dt>Офіційна гарантія</dt>
+          <dd>На пломби, художню реставрацію, коронки й вініри, протезування та імпланти — відповідно до законодавства України. Умови і строки для вашого лікування уточнюйте в адміністратора.</dd>
+        </div>
+        <div class="fact">
+          <dt>Працюємо під час тривоги</dt>
+          <dd>Вікна закриваються щільними металевими ролетами. Лікар може припинити лікування, а пацієнт — відмовитися від нього, щоб пройти в укриття.</dd>
+        </div>
+        <div class="fact">
+          <dt>Генератор на час відключень</dt>
+          <dd>Без світла клініка переходить на автономне живлення; запуск генератора — близько п'яти хвилин.</dd>
+        </div>
+      </dl>
+      <div class="block-cta">
+        <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" /> Уточнити умови гарантії</a>
+        <a class="btn btn--line" href={contacts.viber}><Icon name="viber" /> Написати у Viber</a>
+        <a class="link" href={contacts.reviews} target="_blank" rel="noopener">Відгуки пацієнтів у Google</a>
+      </div>
+    </div>
+    <figure class="trust__photo">
+      <img src="/img/clinic-chair-800.webp" srcset="/img/clinic-chair-480.webp 480w, /img/clinic-chair-800.webp 800w, /img/clinic-chair-1100.webp 1100w" sizes="(max-width: 899px) calc(100vw - 40px), 380px" width="800" height="1000" loading="lazy" decoding="async" alt="Стоматологічне крісло в кабінеті клініки «Дентал Євро»" />
+      <figcaption class="muted">Кабінет клініки на Замарстинівській, 150</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .trust__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: start; }
+  .trust__main { grid-column: 1 / span 8; }
+  .trust__photo { grid-column: 10 / span 3; margin: 0; }
+  .trust__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .trust__photo figcaption { margin-top: var(--s-3); font-size: var(--fs-1); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-7); margin: var(--s-7) 0 0; }
+  .fact { padding-block: var(--s-5); border-top: 1.5px solid var(--color-text); }
+  .fact dt { font: 600 var(--fs-4)/1.15 var(--font-display); }
+  .fact dd { margin: var(--s-3) 0 0; color: var(--color-muted); max-width: 44ch; }
+  .trust .block-cta { border-top-color: var(--color-rule); }
+  @media (max-width: 1099px) { .trust__main { grid-column: 1 / span 8; } .trust__photo { grid-column: 9 / span 4; } }
+  @media (max-width: 899px) {
+    .trust__main, .trust__photo { grid-column: 1 / -1; }
+    .facts { grid-template-columns: 1fr; margin-top: var(--s-5); }
+    .fact dt { font-size: var(--fs-3); }
+    .trust__photo img { aspect-ratio: 4 / 3; }
+  }
+</style>

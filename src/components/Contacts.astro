@@ -1,0 +1,69 @@
+---
+// Final: blue field again. Phone is the biggest text; hours drawn as a segment on a 24-hour line.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/clinic";
+const hours = [0, 6, 9, 12, 15, 18, 21];
+---
+<section id="contacts" class="section section--loose contacts on-field" data-rec="R-109" aria-labelledby="contacts-title">
+  <div class="container c-grid">
+    <div class="c-main">
+      <h2 id="contacts-title">Запис і контакти</h2>
+      <a class="c-phone num" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+      <a class="c-phone2 num" href={contacts.phoneSecond.href}>{contacts.phoneSecond.label}</a>
+      <div class="actions c-actions">
+        <a class="btn btn--accent" href={contacts.phoneMain.href}><Icon name="phone" /> Подзвонити</a>
+        <a class="btn btn--line-field" href={contacts.viber}><Icon name="viber" /> Написати у Viber</a>
+        <a class="btn btn--line-field" href={`mailto:${contacts.email}`}><Icon name="mail" /> Написати на e-mail</a>
+      </div>
+    </div>
+
+    <div class="c-side">
+      <div class="c-block">
+        <p class="c-label">Адреса</p>
+        <p class="c-val">{contacts.postal}, м. {contacts.city}, {contacts.address}</p>
+        <a class="link c-route" href={contacts.map} target="_blank" rel="noopener"><Icon name="pin" size={18} /> Прокласти маршрут</a>
+      </div>
+      <div class="c-block">
+        <p class="c-label">E-mail</p>
+        <a class="link c-val" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+      </div>
+      <div class="c-block">
+        <p class="c-label">Години роботи</p>
+        <p class="c-val">Понеділок — субота, 9:00–21:00</p>
+        <div class="day" aria-hidden="true">
+          <span class="day__line"><span class="day__seg"></span></span>
+          <span class="day__ticks">{hours.map((h) => <span style={`left:${(h / 24) * 100}%`} class:list={[(h === 9 || h === 21) && "is-key"]}>{`${h}:00`}</span>)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .c-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: end; }
+  .c-main { grid-column: 1 / span 7; }
+  .contacts h2 { color: var(--color-on-field-muted); font-size: var(--fs-4); font-weight: 600; }
+  .c-phone { display: inline-block; margin-top: var(--s-5); font-size: clamp(2.5rem, 1rem + 6vw, 6rem); line-height: 1; letter-spacing: -.02em; font-weight: 700; color: var(--color-on-field); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+  .c-phone:hover { color: var(--color-accent); }
+  .c-phone2 { display: block; width: fit-content; margin-top: var(--s-3); font-size: var(--fs-5); color: var(--color-on-field); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+  .c-phone2:hover { color: var(--color-accent); }
+  .c-actions { margin-top: var(--s-7); }
+  .c-side { grid-column: 9 / span 4; display: grid; gap: var(--s-6); }
+  .c-block { padding-top: var(--s-4); border-top: 1px solid var(--color-rule-field); display: grid; gap: var(--s-2); }
+  .c-label { font-size: var(--fs-1); color: var(--color-on-field-muted); }
+  .c-val { font-size: var(--fs-3); color: var(--color-on-field); width: fit-content; }
+  .c-route { display: inline-flex; align-items: center; gap: var(--s-2); width: fit-content; min-height: 44px; }
+  .day { position: relative; margin-top: var(--s-3); padding-bottom: var(--s-5); }
+  .day__line { position: relative; display: block; height: 10px; border-bottom: 1.5px solid var(--color-on-field-muted); }
+  .day__seg { position: absolute; left: 37.5%; width: 50%; bottom: -1.5px; height: 6px; background: var(--color-accent); }
+  .day__ticks span { position: absolute; top: 16px; transform: translateX(-50%); font-size: 12px; line-height: 1; color: var(--color-on-field-muted); }
+  .day__ticks span.is-key { color: var(--color-accent); font-weight: 500; }
+  .day__ticks span:first-child { transform: none; }
+
+  @media (max-width: 1099px) { .c-main { grid-column: 1 / -1; } .c-side { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 899px) {
+    .c-side { grid-template-columns: 1fr; }
+    .c-actions .btn { width: 100%; }
+    .c-grid { row-gap: var(--s-7); }
+  }
+</style>

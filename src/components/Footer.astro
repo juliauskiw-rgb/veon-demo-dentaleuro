@@ -1,0 +1,38 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, legal } from "../data/clinic";
+const future = ["Послуги", "Ціни", "Лікарі", "Акції", "Про клініку", "Статті", "Політика конфіденційності"];
+---
+<footer class="site-footer">
+  <div class="container f-grid">
+    <div class="f-brand">
+      <a href="#top" class="f-logo" aria-label="Дентал Євро — на початок сторінки"><img src="/img/logo-dentaleuro.svg" alt="Дентал Євро" width="95" height="64" loading="lazy" /></a>
+      <p class="muted">{legal.name}<br />ЄДРПОУ {legal.edrpou} · ліцензія МОЗ {legal.license}</p>
+    </div>
+    <nav class="f-nav" aria-label="Сторінки сайту">
+      <ul>{future.map((f) => <li><FutureLink note="Розділ у розробці">{f}</FutureLink></li>)}</ul>
+    </nav>
+    <div class="f-contacts">
+      <a href={contacts.phoneMain.href} class="num">{contacts.phoneMain.label}</a>
+      <a href={contacts.phoneSecond.href} class="num">{contacts.phoneSecond.label}</a>
+      <p class="muted">{contacts.hours}<br />{contacts.city}, {contacts.address}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--s-8) var(--s-7); border-top: 1px solid var(--color-rule); font-size: var(--fs-1); }
+  .f-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
+  .f-brand { grid-column: 1 / span 4; display: grid; gap: var(--s-4); }
+  .f-logo img { height: 48px; width: auto; }
+  .f-nav { grid-column: 5 / span 5; }
+  .f-nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-5); }
+  .f-nav :global(.future-link) { font-size: var(--fs-1); min-height: 28px; }
+  .f-contacts { grid-column: 10 / span 3; display: grid; gap: var(--s-2); }
+  .f-contacts a { font-size: var(--fs-3); color: var(--color-text); text-decoration: none; width: fit-content; min-height: 32px; display: inline-flex; align-items: center; }
+  .f-contacts a:hover { color: var(--color-accent-ink); }
+  @media (max-width: 899px) {
+    .f-brand, .f-nav, .f-contacts { grid-column: 1 / -1; }
+    .site-footer { padding-bottom: calc(var(--s-7) + 76px); }
+  }
+</style>

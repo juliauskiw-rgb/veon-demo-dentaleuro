@@ -1,0 +1,103 @@
+---
+// Signature: the scale of nine implant systems, ticks placed exactly by price (10 000 … 33 000 грн).
+// Labels fan out evenly under the dense 14 500–19 000 group; thin leader lines connect each label to its true tick.
+// variant "hero": on the blue field, marks are anchors to #implants (and preselect the system there).
+// variant "full": interactive marks (buttons) that highlight the matching row of the implants table.
+import { implants, PRICE_MIN, PRICE_MAX, fmt } from "../data/clinic";
+
+interface Props { variant: "hero" | "full"; caption?: string; }
+const { variant, caption } = Astro.props;
+
+const pos = (p: number) => ((p - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+const n = implants.length;
+const FAN_FROM = 13, FAN_TO = 79;
+const labelPos = (i: number) => (i === 0 ? 0 : i === n - 1 ? 100 : FAN_FROM + ((FAN_TO - FAN_FROM) * (i - 1)) / (n - 3));
+const marks = implants.map((s, i) => ({ ...s, x: pos(s.price), lx: labelPos(i), i }));
+const steps = (PRICE_MAX - PRICE_MIN) / 1000; // 23 minor intervals, one per 1 000 грн
+---
+<div class:list={["scale", `scale--${variant}`]} style={`--steps:${steps}`}>
+  <div class="scale__ruler" aria-hidden="true">
+    {marks.map((m) => <span class="scale__tick" style={`left:${m.x}%;--i:${m.i}`}></span>)}
+  </div>
+  <svg class="scale__leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {marks.map((m) => <line x1={m.x} y1="0" x2={m.lx} y2="100" vector-effect="non-scaling-stroke" style={`--i:${m.i}`} data-leader={m.id} />)}
+  </svg>
+  <ul class="scale__labels" aria-label={caption ?? "Системи імплантів за ціною"}>
+    {marks.map((m) => (
+      <li class:list={["scale__label", m.i === 0 && "is-first", m.i === n - 1 && "is-last"]} style={`left:${m.lx}%;--i:${m.i}`}>
+        {variant === "hero" ? (
+          <a class="scale__mark" href="#implants" data-pick={m.id}>
+            <span class="scale__name">{m.name}</span>
+            <span class="scale__price num">{fmt(m.price)}</span>
+          </a>
+        ) : (
+          <button class="scale__mark" type="button" data-pick={m.id} aria-pressed="false" aria-controls="implants-table">
+            <span class="scale__name">{m.name}</span>
+            <span class="scale__price num">{fmt(m.price)}<span class="visually-hidden"> грн</span></span>
+            <span class="scale__country">{m.country ?? " "}</span>
+          </button>
+        )}
+      </li>
+    ))}
+  </ul>
+  {caption && <p class="scale__caption">{caption}</p>}
+</div>
+
+<style>
+  .scale { position: relative; --tick-h: 36px; --lead-h: 52px; --c-line: var(--color-rule); --c-tick: var(--color-field); --c-minor: var(--color-rule); --c-name: var(--color-text); --c-price: var(--color-accent-ink); --c-lead: var(--color-rule); }
+  .scale--hero { --c-line: var(--color-on-field-muted); --c-tick: var(--color-accent); --c-minor: var(--color-rule-field); --c-name: var(--color-on-field); --c-price: var(--color-accent); --c-lead: var(--color-rule-field); }
+  .scale--full { --tick-h: 56px; --lead-h: 72px; }
+
+  .scale__ruler { position: relative; height: var(--tick-h); border-bottom: 1.5px solid var(--c-line);
+    background-image: repeating-linear-gradient(to right, var(--c-minor) 0 1px, transparent 1px calc(100% / var(--steps)));
+    background-size: calc(100% + 1px) 10px; background-repeat: no-repeat; background-position: left bottom; }
+  .scale__tick { position: absolute; bottom: 0; width: 2px; height: 100%; margin-left: -1px; background: var(--c-tick); transform-origin: bottom; }
+  .scale__leaders { display: block; width: 100%; height: var(--lead-h); overflow: visible; }
+  .scale__leaders line { stroke: var(--c-lead); stroke-width: 1; transition: stroke var(--dur-fast) var(--ease-out); }
+  .scale__labels { position: relative; height: 64px; }
+  .scale--full .scale__labels { height: 92px; }
+  .scale__label { position: absolute; top: 0; transform: translateX(-50%); }
+  .scale__label.is-first { transform: none; }
+  .scale__label.is-last { transform: translateX(-100%); }
+  .scale__mark { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--s-2); margin: calc(-1 * var(--s-2)); border-radius: var(--radius); color: var(--c-name); text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out); }
+  .is-first .scale__mark { align-items: flex-start; }
+  .is-last .scale__mark { align-items: flex-end; }
+  .scale__name { font: 500 var(--fs-1)/1.2 var(--font-body); white-space: nowrap; }
+  .scale__price { font-size: var(--fs-3); line-height: 1.1; color: var(--c-price); }
+  .scale__country { font-size: var(--fs-1); line-height: 1.2; color: var(--color-muted); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); white-space: nowrap; }
+  /* country is revealed on hover/focus/selection only once the interactive script has armed the scale */
+  .scale--full.is-armed .scale__mark:not(:hover):not(:focus-visible):not([aria-pressed="true"]) .scale__country { opacity: 0; transform: translateY(-4px); }
+  .scale__caption { margin-top: var(--s-2); font-size: var(--fs-1); color: var(--color-on-field-muted); }
+  .scale--full .scale__caption { color: var(--color-muted); }
+
+  .scale--hero .scale__mark:hover { transform: translateY(-4px); }
+  .scale--full .scale__mark:hover, .scale--full .scale__mark:focus-visible, .scale--full .scale__mark[aria-pressed="true"] { transform: translateY(-4px); }
+  .scale--full .scale__mark[aria-pressed="true"] { background: var(--color-surface); }
+  .scale--full .scale__mark[aria-pressed="true"] .scale__name { color: var(--color-accent-ink); }
+  .scale--full .scale__name { font-size: var(--fs-2); }
+  .scale--full .scale__price { font-size: var(--fs-4); }
+  .scale :global(line.is-on) { stroke: var(--color-accent-ink); stroke-width: 2; }
+  .scale :global(.scale__tick.is-on) { background: var(--color-accent-ink); width: 3px; }
+
+  /* Motion 1: ticks rise left → right (scaleY), labels fade; H1 and buttons are not animated (no LCP delay).
+     Transitions start once the class .is-in is added by script, so a resize never replays them. */
+  .scale--hero .scale__tick { transition: transform 360ms var(--ease-out); transition-delay: calc(var(--i) * 40ms); }
+  .scale--hero .scale__leaders line, .scale--hero .scale__label { transition: opacity 300ms var(--ease-out); transition-delay: calc(240ms + var(--i) * 40ms); }
+  :global(.js) .scale--hero:not(.is-in) .scale__tick { transform: scaleY(0); }
+  :global(.js) .scale--hero:not(.is-in) .scale__leaders line, :global(.js) .scale--hero:not(.is-in) .scale__label { opacity: 0; }
+
+  @media (max-width: 1199px) {
+    .scale__price { font-size: var(--fs-2); }
+    .scale--full .scale__price { font-size: var(--fs-3); }
+    .scale--full .scale__name { font-size: var(--fs-1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scale__mark:hover, .scale--full .scale__mark[aria-pressed="true"], .scale--full .scale__mark:focus-visible { transform: none !important; }
+    .scale__tick, .scale__leaders line, .scale__label { transition: none !important; transform: none !important; opacity: 1 !important; }
+    .scale__country { transform: none; }
+  }
+</style>
+
+<script>
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".scale--hero, .hero__scale--compact").forEach((el) => el.classList.add("is-in"))));
+</script>

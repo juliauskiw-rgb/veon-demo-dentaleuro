@@ -1,0 +1,72 @@
+---
+// "Хто лікує": chief doctor with her real photo + typographic index of doctors by speciality (/sotrudniki).
+// Other portraits on the clinic's site are under 600 px and processed differently, so names carry the block (concept §5).
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { chiefDoctor, doctorGroups, contacts } from "../data/clinic";
+---
+<section id="doctors" class="section section--loose doctors" data-rec="R-105,S-R102" aria-labelledby="doctors-title">
+  <div class="container">
+    <div class="sec-head">
+      <h2 id="doctors-title">Хто лікує</h2>
+      <p>Лікарі за напрямами — щоб одразу знайти свого: імплантолога, ортодонта чи дитячого стоматолога.</p>
+    </div>
+
+    <div class="doc">
+      <figure class="chief">
+        <img src="/img/doctor-stepanenko-462.webp" srcset="/img/doctor-stepanenko-240.webp 240w, /img/doctor-stepanenko-462.webp 462w" sizes="(max-width: 899px) 40vw, 300px" width="462" height="414" alt="Степаненко Тетяна Олександрівна, головний лікар" loading="lazy" decoding="async" />
+        <figcaption>
+          <span class="chief__name">{chiefDoctor.name}</span>
+          <span class="chief__role">{chiefDoctor.role}</span>
+        </figcaption>
+      </figure>
+
+      <dl class="index">
+        {doctorGroups.map((g) => (
+          <div class="index__row">
+            <dt>{g.title}</dt>
+            <dd>
+              <ul>
+                {g.people.map((p) => <li><span class="index__name">{p.name}</span>{p.role && <span class="index__role">{p.role}</span>}</li>)}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="block-cta">
+      <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" /> Записатися до лікаря</a>
+      <a class="btn btn--line" href={contacts.viber}><Icon name="viber" /> Написати у Viber</a>
+      <FutureLink note="Розділ у розробці">Усі лікарі</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .doc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: start; }
+  .chief { grid-column: 1 / span 4; margin: 0; position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  .chief img { width: 100%; max-width: 360px; height: auto; aspect-ratio: 462 / 414; object-fit: cover; border-radius: var(--radius); background: var(--color-surface); }
+  .chief figcaption { display: grid; gap: var(--s-2); margin-top: var(--s-4); max-width: 360px; }
+  .chief__name { font: 600 var(--fs-4)/1.15 var(--font-display); }
+  .chief__role { color: var(--color-muted); }
+
+  .index { grid-column: 6 / span 7; margin: 0; }
+  .index__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); column-gap: var(--gutter); padding-block: var(--s-4); border-top: 1px solid var(--color-rule); }
+  .index__row:last-child { border-bottom: 1px solid var(--color-rule); }
+  .index dt { font: 600 var(--fs-2)/1.3 var(--font-display); color: var(--color-accent-ink); }
+  .index dd { margin: 0; }
+  .index li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-3); padding-block: var(--s-1); }
+  .index__name { font: 500 var(--fs-3)/1.35 var(--font-body); }
+  .index__role { font-size: var(--fs-1); color: var(--color-muted); }
+
+  @media (max-width: 899px) {
+    .chief { grid-column: 1 / -1; position: static; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-4); align-items: end; }
+    .chief figcaption { margin-top: 0; }
+    .chief__name { font-size: var(--fs-3); }
+    .chief__role { font-size: var(--fs-1); }
+    .index { grid-column: 1 / -1; }
+    .index__row { grid-template-columns: 1fr; row-gap: var(--s-2); }
+    .index__name { font-size: var(--fs-2); }
+  }
+</style>

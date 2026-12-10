@@ -1,0 +1,158 @@
+---
+// "З чим ви прийшли": 6 situations. ≥900px — vertical tabs + panel; <900px — accordion. Without JS every panel is open.
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { situations, contacts, fmt } from "../data/clinic";
+---
+<section id="directions" class="section section--loose directions" data-rec="R-103" aria-labelledby="directions-title">
+  <div class="container">
+    <div class="sec-head">
+      <h2 id="directions-title">З чим ви прийшли</h2>
+      <p>Оберіть ситуацію — побачите, що допоможе і скільки це коштує. Ціни в гривнях, «від» — там, де вартість залежить від випадку.</p>
+    </div>
+
+    <div class="dir">
+      <div class="dir__tabs" role="tablist" aria-label="Ситуації" aria-orientation="vertical">
+        {situations.map((s, i) => (
+          <button class="dir__tab" role="tab" type="button" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+            <span class="dir__idx num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span>{s.tab}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="dir__panels">
+        {situations.map((s, i) => (
+          <div class="dir__item">
+            <h3 class="dir__acc-h">
+              <button class="dir__acc" type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`panel-${s.id}`}>
+                <span class="dir__idx num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span class="dir__acc-t">{s.tab}</span>
+                <span class="dir__chev" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="dir__panel" id={`panel-${s.id}`} role="tabpanel" aria-labelledby={`tab-${s.id}`} data-first={i === 0 ? "" : undefined}>
+              <p class="dir__title">{s.title}</p>
+              <p class="dir__lead">{s.lead}</p>
+              <ul class="dir__list">
+                {s.items.map((it) => (
+                  <li>
+                    <span class="dir__name">{it.name}{it.note && <span class="dir__note">{it.note}</span>}</span>
+                    <span class="dir__price num">{it.price === 0 ? "безкоштовно" : <>{it.from && <span class="dir__from">від </span>}{fmt(it.price)}&nbsp;грн</>}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="dir__cta">
+                <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" /> Подзвонити</a>
+                <a class="btn btn--line" href={contacts.viber}><Icon name="viber" /> Viber</a>
+                <FutureLink note="Розділ у розробці">Детальніше: {s.future}</FutureLink>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dir { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .dir__tabs { grid-column: 1 / span 5; display: flex; flex-direction: column; border-top: 1px solid var(--color-rule); }
+  .dir__panels { grid-column: 7 / span 6; }
+  .dir__tab { display: flex; align-items: baseline; gap: var(--s-4); width: 100%; padding: var(--s-4) 0; border: 0; border-bottom: 1px solid var(--color-rule); background: none; text-align: left; cursor: pointer; font: 600 var(--fs-4)/1.15 var(--font-display); color: var(--color-muted); position: relative; transition: color var(--dur-fast) var(--ease-out); }
+  .dir__tab::before { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--color-field); transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease-out); }
+  .dir__tab:hover { color: var(--color-text); }
+  .dir__tab[aria-selected="true"] { color: var(--color-text); }
+  .dir__tab[aria-selected="true"]::before { transform: scaleX(1); }
+  .dir__idx { font-size: var(--fs-1); color: var(--color-accent-ink); min-width: 2ch; }
+
+  .dir__acc-h { display: none; }
+  .dir__panel { padding: var(--s-6); background: var(--color-surface); border-radius: var(--radius); }
+  .dir__title { font: 600 var(--fs-4)/1.15 var(--font-display); }
+  .dir__lead { margin-top: var(--s-3); color: var(--color-muted); max-width: 52ch; }
+  .dir__list { margin-top: var(--s-5); border-top: 1px solid var(--color-rule); }
+  .dir__list li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--color-rule); }
+  .dir__name { display: flex; flex-direction: column; gap: 2px; font-weight: 500; }
+  .dir__note { font-size: var(--fs-1); font-weight: 400; color: var(--color-accent-ink); }
+  .dir__price { font-size: var(--fs-3); text-align: right; }
+  .dir__from { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-1); color: var(--color-muted); }
+  .dir__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-5); }
+  .dir__cta :global(.future-link) { font-size: var(--fs-1); }
+
+  /* JS on, desktop: only the selected panel is shown (motion 3: opacity + translateY 8px, 250ms) */
+  @media (min-width: 900px) {
+    :global(.js) .dir__panel:not(.is-active) { display: none; }
+    :global(.js) .dir__panel.is-active { transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+    :global(.js) .dir__panel.is-active.is-enter { opacity: 0; transform: translateY(8px); transition: none; }
+    :global(html:not(.js)) .dir__tabs { display: none; }
+    :global(html:not(.js)) .dir__panels { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+    :global(html:not(.js)) .dir__acc-h { display: block; margin-bottom: var(--s-3); }
+  }
+
+  @media (max-width: 899px) {
+    .dir { display: block; }
+    .dir__tabs { display: none; }
+    .dir__item { border-bottom: 1px solid var(--color-rule); }
+    .dir__item:first-child { border-top: 1px solid var(--color-rule); }
+    .dir__acc-h { display: block; }
+    .dir__acc { display: flex; align-items: baseline; gap: var(--s-3); width: 100%; min-height: 60px; padding: var(--s-4) 0; border: 0; background: none; text-align: left; font: 600 var(--fs-4)/1.15 var(--font-display); color: var(--color-text); cursor: pointer; }
+    .dir__acc-t { flex: 1; }
+    .dir__chev { width: 12px; height: 12px; border-right: 2px solid var(--color-field); border-bottom: 2px solid var(--color-field); transform: rotate(45deg) translate(-3px, -3px); transition: transform 200ms var(--ease-out); align-self: center; }
+    .dir__acc[aria-expanded="true"] .dir__chev { transform: rotate(-135deg); }
+    .dir__panel { padding: var(--s-5) var(--s-4); margin-bottom: var(--s-4); }
+    :global(.js) .dir__panel:not(.is-open) { display: none; }
+    :global(.js) .dir__panel.is-open { transition: opacity 200ms var(--ease-out); }
+    :global(.js) .dir__panel.is-open.is-enter { opacity: 0; transition: none; }
+    .dir__cta .btn { flex: 1 1 40%; }
+    .dir__price { font-size: var(--fs-2); }
+  }
+  @media (prefers-reduced-motion: reduce) { .dir__panel { transition: none !important; opacity: 1 !important; transform: none !important; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".dir");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".dir__tab")];
+    const panels = [...root.querySelectorAll<HTMLElement>(".dir__panel")];
+    const accs = [...root.querySelectorAll<HTMLButtonElement>(".dir__acc")];
+    const desktop = window.matchMedia("(min-width: 900px)");
+    // Motion 3: the newly shown panel starts at .is-enter (opacity 0, +8px) and transitions in on the next frame.
+    const enter = (p: HTMLElement) => { p.classList.add("is-enter"); void p.offsetWidth; requestAnimationFrame(() => p.classList.remove("is-enter")); };
+    let current = -1;
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => p.classList.toggle("is-active", i === j));
+      if (current !== -1 && current !== i) enter(panels[i]);
+      current = i;
+      if (focus) tabs[i].focus();
+    };
+    const toggle = (i: number) => {
+      const open = !panels[i].classList.contains("is-open");
+      panels[i].classList.toggle("is-open", open);
+      accs[i].setAttribute("aria-expanded", String(open));
+      if (open) enter(panels[i]);
+    };
+    const syncRoles = () => {
+      panels.forEach((p, j) => {
+        if (desktop.matches) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", tabs[j].id); p.tabIndex = 0; }
+        else { p.removeAttribute("role"); p.removeAttribute("aria-labelledby"); p.removeAttribute("tabindex"); }
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const k = e.key; let n = -1;
+        if (k === "ArrowDown" || k === "ArrowRight") n = (i + 1) % tabs.length;
+        if (k === "ArrowUp" || k === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        if (k === "Home") n = 0;
+        if (k === "End") n = tabs.length - 1;
+        if (n >= 0) { e.preventDefault(); select(n, true); }
+      });
+    });
+    accs.forEach((a, i) => a.addEventListener("click", () => toggle(i)));
+    select(0);
+    panels[0].classList.add("is-open");
+    syncRoles();
+    desktop.addEventListener("change", syncRoles);
+  }
+</script>

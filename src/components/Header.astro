@@ -1,0 +1,109 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/clinic";
+
+const nav = [
+  { href: "#directions", label: "Послуги" },
+  { href: "#implants", label: "Імплантація" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#doctors", label: "Лікарі" },
+  { href: "#trust", label: "Гарантія" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="logo" href="#top" aria-label="Дентал Євро — на початок сторінки">
+      <img src="/img/logo-dentaleuro.svg" alt="Дентал Євро" width="95" height="64" />
+    </a>
+    <nav class="nav" aria-label="Розділи сторінки">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-header__tools">
+      <div class="lang" aria-label="Мова сайту">
+        <span class="lang__on" aria-current="true">UA</span>
+        <span class="lang__sep" aria-hidden="true">|</span>
+        <FutureLink note="Англійська версія з'явиться в повній версії сайту">EN</FutureLink>
+      </div>
+      <a class="btn btn--primary header-call" href={contacts.phoneMain.href} data-rec="R-101">
+        <Icon name="phone" /> <span>{contacts.phoneMain.label}</span>
+      </a>
+      <a class="icon-btn icon-btn--call" href={contacts.phoneMain.href} aria-label={`Подзвонити ${contacts.phoneMain.label}`}><Icon name="phone" size={22} /></a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Відкрити меню">
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="site-menu" hidden>
+    <div class="container menu__inner">
+      <nav aria-label="Меню">
+        <ul class="menu__nav">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+      <div class="menu__contacts">
+        <a class="btn btn--primary" href={contacts.phoneMain.href}><Icon name="phone" /> {contacts.phoneMain.label}</a>
+        <a class="btn btn--line" href={contacts.phoneSecond.href}><Icon name="phone" /> {contacts.phoneSecond.label}</a>
+        <a class="btn btn--line" href={contacts.viber}><Icon name="viber" /> Написати у Viber</a>
+        <p class="muted"><Icon name="clock" size={18} /> {contacts.hours}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-rule); }
+  .site-header__row { display: flex; align-items: center; gap: var(--s-6); height: var(--header-h); }
+  .logo { display: block; flex: none; }
+  .logo img { height: 48px; width: auto; }
+  .nav { margin-inline: auto; }
+  .nav ul { display: flex; gap: clamp(12px, 1.6vw, 28px); }
+  .nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; color: var(--color-text); }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--color-accent-ink); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
+  .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+  .site-header__tools { display: flex; align-items: center; gap: var(--s-4); }
+  .lang { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-1); font-weight: 500; }
+  .lang__on { color: var(--color-text); }
+  .lang__sep { color: var(--color-rule); }
+  .lang :global(.future-link) { border-bottom: 0; min-height: 44px; }
+  .header-call { min-height: 44px; }
+  .icon-btn { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--radius); border: 1.5px solid var(--color-rule); background: var(--color-bg); color: var(--color-field); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), transform 150ms var(--ease-out); }
+  .icon-btn:hover { background: var(--color-surface); }
+  .icon-btn:active { transform: scale(.96); }
+  .icon-btn--call { background: var(--color-field); border-color: var(--color-field); color: var(--color-on-field); }
+  .icon-btn--call:hover { background: var(--color-field-deep); }
+
+  .menu { position: fixed; inset: var(--header-h) 0 0 0; background: var(--color-bg); overflow-y: auto; border-top: 1px solid var(--color-rule); }
+  .menu__inner { display: grid; gap: var(--s-6); padding-block: var(--s-6) var(--s-8); }
+  .menu__nav a { display: flex; align-items: center; min-height: 56px; font: 600 var(--fs-4)/1.1 var(--font-display); color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
+  .menu__contacts { display: grid; gap: var(--s-3); }
+  .menu__contacts p { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-2); }
+
+  @media (max-width: 1099px) { .lang { display: none; } }
+  @media (max-width: 899px) {
+    .nav, .header-call { display: none; }
+    .site-header__tools { margin-left: auto; gap: var(--s-2); }
+    .icon-btn { display: inline-flex; }
+    .logo img { height: 42px; }
+    :global(html:not(.js)) .menu-toggle { display: none; }
+  }
+  @media (min-width: 900px) { .menu { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .icon-btn:active { transform: none; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = document.getElementById("site-menu");
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+      menu.hidden = !open;
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      btn.querySelector("path")?.setAttribute("d", open ? "m6 6 12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16");
+    };
+    btn.addEventListener("click", () => set(menu.hidden));
+    menu.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a[href^='#']")) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
+    window.matchMedia("(min-width: 900px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+  }
+</script>
