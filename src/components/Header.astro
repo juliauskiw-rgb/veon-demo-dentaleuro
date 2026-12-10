@@ -15,7 +15,7 @@ const nav = [
 <header class="site-header">
   <div class="container site-header__row">
     <a class="logo" href="#top" aria-label="Дентал Євро — на початок сторінки">
-      <img src="/img/logo-dentaleuro.svg" alt="Дентал Євро" width="95" height="64" />
+      <img src={`${import.meta.env.BASE_URL}img/logo-dentaleuro.svg`} alt="Дентал Євро" width="95" height="64" />
     </a>
     <nav class="nav" aria-label="Розділи сторінки">
       <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>

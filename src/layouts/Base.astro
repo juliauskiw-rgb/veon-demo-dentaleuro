@@ -20,8 +20,8 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:locale" content="uk_UA" />
     <meta name="theme-color" content="#0F2A5C" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/img/logo-dentaleuro.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/FixelDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}img/logo-dentaleuro.svg`} type="image/svg+xml" />
+    <link rel="preload" href={`${import.meta.env.BASE_URL}fonts/FixelDisplay-SemiBold.woff2`} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body id="top">

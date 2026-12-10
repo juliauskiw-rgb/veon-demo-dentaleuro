@@ -14,7 +14,7 @@ import { chiefDoctor, doctorGroups, contacts } from "../data/clinic";
 
     <div class="doc">
       <figure class="chief">
-        <img src="/img/doctor-stepanenko-462.webp" srcset="/img/doctor-stepanenko-240.webp 240w, /img/doctor-stepanenko-462.webp 462w" sizes="(max-width: 899px) 40vw, 300px" width="462" height="414" alt="Степаненко Тетяна Олександрівна, головний лікар" loading="lazy" decoding="async" />
+        <img src={`${import.meta.env.BASE_URL}img/doctor-stepanenko-462.webp`} srcset={`${import.meta.env.BASE_URL}img/doctor-stepanenko-240.webp 240w, ${import.meta.env.BASE_URL}img/doctor-stepanenko-462.webp 462w`} sizes="(max-width: 899px) 40vw, 300px" width="462" height="414" alt="Степаненко Тетяна Олександрівна, головний лікар" loading="lazy" decoding="async" />
         <figcaption>
           <span class="chief__name">{chiefDoctor.name}</span>
           <span class="chief__role">{chiefDoctor.role}</span>
